@@ -1,6 +1,3 @@
-Develop Chrome Apps for SAP HANA 
-================================
-
 You can use [node-hdb](https://github.com/SAP/node-hdb) not only to build SAP HANA applications for [Node.js](http://nodejs.org) but also for the [Chrome Platform](https://developer.chrome.com/home/platform-pillar). This tutorial explains how to create your first [Chrome App](https://developer.chrome.com/apps/about_apps) for [SAP HANA](http://www.saphana.com/welcome).
 
 If you are new to Chrome Apps you may first walk through the [_Create Your First App_](https://developer.chrome.com/apps/first_app) tutorial.
