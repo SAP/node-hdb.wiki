@@ -136,9 +136,10 @@ Create a `window.html` file with the following content:
         font-family: monospace;
       }
       pre {
-        overflow-y: scroll;
         margin-top: 10px;
-        height: 640px;
+        min-height: 480px;
+        max-height: 640px;
+        overflow-y: auto;
         -webkit-user-select: text;
       }
     </style>
@@ -211,8 +212,8 @@ Move the previously created `hdb.js` bundle script file from the `node-hdb` fold
 
 Download these images and copy them to the `assets` subfolder:
 
-* [icon_16.png](icon_16.png)
-* [icon_128.png](icon_128.png)
+* [icon_16.png](assets/icon_16.png)
+* [icon_128.png](assets/icon_128.png)
 
 ### Install the App
 
@@ -222,4 +223,4 @@ Go to [chrome://extensions](chrome://extensions) and enable developer mode (chec
 
 Go to [chrome://apps](chrome://apps) and click the icon of your App.
 
-![HDB](icon_128.png) 
+![icon_128.png](assets/icon_128.png)
