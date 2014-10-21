@@ -340,3 +340,10 @@ Right click somewhere in the Chrome App window and select *Reload app*
 ### Debug the Chrome App
 
 Right click somewhere in the Chrome App window and select *Inspect element* or *Inspect background page* whether you like to debug the main application script or the background script.
+
+Download the final Chrome App
+----
+
+* [MyFirstHanaChromeApp v0.0.3](download/MyFirstHanaChromeApp-0.0.3.zip)
+
+Unzip, adjust the HANA connection data in `main.js` and install the unpacked Chrome App in Developer Mode.
