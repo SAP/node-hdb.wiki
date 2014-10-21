@@ -56,9 +56,10 @@ MyFirstHanaChromeApp
  |
  +-- manifest.json
  +-- background.js
- +-- window.html  
+ +-- index.html
+ +-- styles.css
+ +-- main.js
  +-- hdb.js 
- +-- app.js
  |    
  +-- assets
     |  
@@ -104,8 +105,8 @@ Now create a `background.js` file:
 
 ```js
 chrome.app.runtime.onLaunched.addListener(function() {
-  chrome.app.window.create("window.html", {
-    id: "main",
+  chrome.app.window.create("index.html", {
+    id: "mainWindow",
     bounds: {
       width: 640,
       height: 800
@@ -118,35 +119,21 @@ The background script listens for the app launching, then creates the window.
 
 ### Create a window page
 
-Create a `window.html` file with the following content:
+For the window page you have to create a `index.html` file with the following content:
 
 ```html
 <!DOCTYPE html>
 <html>
   <head>
     <title>My First SAP HANA Chrome App</title>
-    <style type="text/css">
-      body {
-        margin: 10px;
-        padding: 0;
-        font-size: 14px;
-        font-family: monospace;
-      }
-      pre {
-        margin-top: 10px;
-        min-height: 480px;
-        max-height: 640px;
-        overflow-y: auto;
-        -webkit-user-select: text;
-      }
-    </style>
+    <link href="styles.css" rel="stylesheet">
   </head>
   <body>
     <textarea cols="80" rows="4">select * from dummy</textarea><br>
     <button>Execute</button>
-    <pre></pre>
+    <pre id="result"></pre>
     <script src="hdb.js"></script>
-    <script src="app.js"></script>
+    <script src="main.js"></script>
     </script>
   </body>
 </html>
@@ -154,9 +141,31 @@ Create a `window.html` file with the following content:
 
 This page will be displayed when your App is launched. 
 
-### Create the application script
+### Create the stylesheet
 
-Now create a `app.js` file:
+Now create a corresponding  `style.css` file as follows:
+
+```css
+body {
+  margin: 10px;
+  padding: 0;
+  font-size: 14px;
+  font-family: monospace;
+}
+#result {
+  margin-top: 20px;
+  min-height: 480px;
+  max-height: 640px;
+  overflow-y: auto;
+  -webkit-user-select: text;
+}
+```
+
+The [`-webkit-user-select`](https://developer.mozilla.org/en-US/docs/Web/CSS/user-select) is important that the user is able to select and copy text in the result. 
+
+### Create the main application script
+
+Now create the `main.js` file:
 
 ```js
 window.onload = function () {
@@ -171,7 +180,6 @@ window.onload = function () {
 
   var command = document.querySelector('textarea');
   var button = document.querySelector('button');
-  var result = document.querySelector('pre');
 
   function showMessage(msg) {
     result.textContent = msg;
@@ -189,7 +197,7 @@ window.onload = function () {
       if (err) {
         return showError(err);
       }
-      result.textContent = JSON.stringify(rows, null, 2);
+      document.getElementById('result').textContent = JSON.stringify(rows, null, 2);
     });
   };
 
@@ -218,6 +226,117 @@ Go to [chrome://extensions](chrome://extensions) and enable developer mode (chec
 
 ### Launch the App
 
-Go to [chrome://apps](chrome://apps) and click the icon of your App.
+Go to [chrome://apps](chrome://apps) and click the icon of your App. Or if you use the Chrome Dev Editor you can just press the _Run_ button in the upper left corner. This also enables the developer mode.
 
 ![icon_128.png](assets/icon_128.png)
+
+Optional: Display the query results as table 
+-------------------------------------
+
+In order to display the resulting rows as table we use a simple javascript table control called
+[Dable](http://deltreey.github.io/Dable/). 
+
+### Download Dable
+Right click this link https://raw.githubusercontent.com/deltreey/Dable/master/Dable.js and select _Save link as..._  `Dable.js` in the root directory of your Chrome App.
+
+### Change the window page 
+
+Open the `index.html` window page and make the following changes:
+
+```diff
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My First SAP HANA Chrome App</title>
+    <link href="styles.css" rel="stylesheet">
+  </head>
+  <body>
+    <textarea cols="80" rows="4">select * from dummy</textarea><br>
+    <button>Execute</button>
+-   <pre id="result"></pre>
++   <div id="result"></div>
++   <script src="Dable.js"></script>
+    <script src="hdb.js"></script>
+    <script src="main.js"></script>
+    </script>
+  </body>
+</html>
+```
+
+### Create the main application script
+
+Open the `main.js` file and add the `showResults` function, which creates the dable table control. Then change the onclick handler as you can see below:
+
+```diff
+window.onload = function () {
+  var hdb = require('hdb');
+
+  var client = hdb.createClient({
+    host: 'hostname',
+    port: 30015,
+    user: 'username',
+    password: 'secret'
+  });
+
+  var command = document.querySelector('textarea');
+  var button = document.querySelector('button');
+
+  function showMessage(msg) {
+    result.textContent = msg;
+  }
+
+  function showError(err) {
+    showMessage(err.message);
+  }
+  
++ function showResult(metadata, rows) {
++   var columns = metadata.map(function(column){
++     return column.columnDisplayName;
++   });
++   var data = rows.map(function(row){
++     return columns.map(function(column){
++       return '' + row[column];
++     });
++   });
++   var dable = new Dable();
++   dable.SetDataAsRows(data);
++   dable.SetColumnNames(columns);
++   dable.BuildAll('result');
++ }  
+
+  button.onclick = function execute(){
+    if (client.readyState !== 'connected') {
+       return showError(new Error('Not connected'));
+    }
+-   client.exec(command.value, function done(err, rows) {
++   client.execute(command.value, function done(err, rs) {
+      if (err) {
+        return showError(err);
+      }
+-     document.getElementById('result').textContent = JSON.stringify(rows, null, 2);
++     rs.fetch(function(err, rows){
++       if (err) {
++         return showError(err);
++       }
++       showResult(rs.metadata, rows);
++     });
+    });
+  };
+  
+  client.connect(function (err) {
+    if (err) {
+      return showError(err);
+    }
+  });
+};
+```
+
+The table header is populated with ColumnDisplayName of the ResultSetMetadata. In order to be able to access the ResultSetMetadata we replace the `exec` call, which returns an array with all rows, with an `execute` call, which returns the resultSet object without fetching data. The resultSet object has an resultSetMetadata property.
+
+### Reload the Chrome App
+
+Right click somewhere in the Chrome App window and select *Reload app*
+
+### Debug the Chrome App
+
+Right click somewhere in the Chrome App window and select *Inspect element* or *Inspect background page* whether you like to debug the main application script or the background script.
