@@ -7,7 +7,7 @@ Prerequisites
 
 -   **[Git](http://git-scm.com/)**
     
-    If you don't have git you can install it from http://git-scm.com/downloads.  
+    If you don't have git you can install it from http://git-scm.com/downloads. 
 
 -   **[Nodejs](http://nodejs.org/)**
     
@@ -22,6 +22,8 @@ Prerequisites
     ```
 
     With browserify you can use many node modules on NPM in the browser.
+
+On Windows it is recommended to use GIT BASH as shell to run git, node, npm, browserify from the command line.
 
 Bundle up `node-hdb ` for use on the Chrome Platform
 ------------------------------------
