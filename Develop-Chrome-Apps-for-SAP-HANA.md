@@ -133,7 +133,7 @@ For the window page you have to create a `index.html` file with the following co
   <body>
     <textarea cols="80" rows="4">select * from dummy</textarea><br>
     <button>Execute</button>
-    <pre id="result"></pre>
+    <div id="result"></div>
     <script src="hdb.js"></script>
     <script src="main.js"></script>
     </script>
@@ -199,7 +199,8 @@ window.onload = function () {
       if (err) {
         return showError(err);
       }
-      document.getElementById('result').textContent = JSON.stringify(rows, null, 2);
+      var result = document.getElementById('result');
+      result.textContent = JSON.stringify(rows, null, 2);
     });
   };
 
@@ -255,8 +256,7 @@ Open the `index.html` window page and make the following changes:
   <body>
     <textarea cols="80" rows="4">select * from dummy</textarea><br>
     <button>Execute</button>
--   <pre id="result"></pre>
-+   <div id="result"></div>
+    <div id="result"></div>
 +   <script src="Dable.js"></script>
     <script src="hdb.js"></script>
     <script src="main.js"></script>
@@ -315,7 +315,8 @@ window.onload = function () {
       if (err) {
         return showError(err);
       }
--     document.getElementById('result').textContent = JSON.stringify(rows, null, 2);
+-     var result = document.getElementById('result');
+-     result.textContent = JSON.stringify(rows, null, 2);
 +     rs.fetch(function(err, rows){
 +       if (err) {
 +         return showError(err);
