@@ -263,7 +263,7 @@ Open the `index.html` window page and make the following changes:
 </html>
 ```
 
-### Create the main application script
+### Change the main application script
 
 Open the `main.js` file and add the `showResults` function, which creates the dable table control. Then change the onclick handler as you can see below:
 
