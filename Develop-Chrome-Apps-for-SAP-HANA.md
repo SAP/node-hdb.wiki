@@ -50,16 +50,14 @@ Create your first SAP HANA Chrome App
 -------------------------------------
 
 It is recommended to use the [Chrome Dev Editor](https://chrome.google.com/webstore/detail/chrome-dev-editor-develop/pnoffddplpippgcfjdhbmhkofpnaalpg) to create a new project for your first Chrome App. But you can also use your favorite  Editor.
-
-If you use Chrome Dev Editor you should first set the Root Directory in the Settings dialog.
+If you use Chrome Dev Editor you should first set the *Root directory* for all your Chrome App projects in the Settings dialog.
 
 ![Settings...](assets/settings.png)
 
-When you create a new project select `JavaScript Chrome App` as Project type.
+Then create a new project named `MyFirstHanaChromeApp` and select `JavaScript Chrome App` as *Project type*.
+From the Chrome Dev Editor you can install and launch the application by pressing the Run button. 
 
-![New Project](assets/new-project.png)
-
-The project structure should look like:
+Finally the project structure should look like:
 
 ```
 MyFirstHanaChromeApp
@@ -242,7 +240,7 @@ Go to [chrome://apps](chrome://apps) and click the icon of your App. Or if you u
 
 ![icon_128.png](assets/icon_128.png)
 
-Optional: Display the query results as table 
+Display the query results as table 
 -------------------------------------
 
 In order to display the resulting rows as table we use a simple javascript table control called
@@ -348,7 +346,7 @@ The table header is populated with ColumnDisplayName of the ResultSetMetadata. I
 
 ### Reload the Chrome App
 
-Right click somewhere in the Chrome App window and select *Reload app*
+Right click somewhere in the Chrome App window and select *Reload app*.
 
 ### Debug the Chrome App
 
