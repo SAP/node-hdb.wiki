@@ -49,7 +49,15 @@ The `hdb.js` file is now in the `node-hdb` directory.
 Create your first SAP HANA Chrome App
 -------------------------------------
 
-You can use the [Chrome Dev Editor](https://chrome.google.com/webstore/detail/chrome-dev-editor-develop/pnoffddplpippgcfjdhbmhkofpnaalpg) to create a new project for your first Chrome App. Or just use your favorite  Editor.
+It is recommended to use the [Chrome Dev Editor](https://chrome.google.com/webstore/detail/chrome-dev-editor-develop/pnoffddplpippgcfjdhbmhkofpnaalpg) to create a new project for your first Chrome App. But you can also use your favorite  Editor.
+
+If you use Chrome Dev Editor you should first set the Root Directory in the Settings dialog.
+
+![Settings...](assets/settings.png)
+
+When you create a new project select `JavaScript Chrome App` as Project type.
+
+![New Project](assets/new-project.png)
 
 The project structure should look like:
 
@@ -133,7 +141,7 @@ For the window page you have to create a `index.html` file with the following co
   <body>
     <textarea cols="80" rows="4">select * from dummy</textarea><br>
     <button>Execute</button>
-    <div id="result"></div>
+    <pre id="result"></pre>
     <script src="hdb.js"></script>
     <script src="main.js"></script>
     </script>
@@ -223,6 +231,7 @@ Download these images and copy them to the `assets` subfolder:
 * [icon_16.png](assets/icon_16.png)
 * [icon_128.png](assets/icon_128.png)
 
+
 ### Install the App
 
 Go to [chrome://extensions](chrome://extensions) and enable developer mode (checkbox in the upper right corner of the page). Now click the **Load unpacked extension** button and load your App from it's project root folder.
@@ -256,7 +265,8 @@ Open the `index.html` window page and make the following changes:
   <body>
     <textarea cols="80" rows="4">select * from dummy</textarea><br>
     <button>Execute</button>
-    <div id="result"></div>
+-   <pre id="result"></pre>
++   <div id="result"></div>
 +   <script src="Dable.js"></script>
     <script src="hdb.js"></script>
     <script src="main.js"></script>
@@ -334,7 +344,7 @@ window.onload = function () {
 };
 ```
 
-The table header is populated with ColumnDisplayName of the ResultSetMetadata. In order to be able to access the ResultSetMetadata we replace the `exec` call, which returns an array with all rows, with an `execute` call, which returns the resultSet object without fetching data. The resultSet object has an resultSetMetadata property.
+The table header is populated with ColumnDisplayName of the ResultSetMetadata. In order to be able to access the ResultSetMetadata we replace the `exec` call, which returns an array with all rows, with an `execute` call, which returns the resultSet object without fetching data. The resultSet object has an metadata property.
 
 ### Reload the Chrome App
 
