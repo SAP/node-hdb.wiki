@@ -355,6 +355,6 @@ Right click somewhere in the Chrome App window and select *Inspect element* or *
 Download the final Chrome App
 ----
 
-* MyFirstHanaChromeApp v0.0.3   [zip](download/MyFirstHanaChromeApp-0.0.3.zip) | [crx](download/MyFirstHanaChromeApp-0.0.3.crx)
+* [MyFirstHanaChromeApp-0.0.3.zip](download/MyFirstHanaChromeApp-0.0.3.zip)
 
 Unzip, adjust the HANA connection data in `main.js` and install the unpacked Chrome App in Developer Mode.
