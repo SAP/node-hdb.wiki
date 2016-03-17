@@ -247,7 +247,7 @@ In order to display the resulting rows as table we use a simple javascript table
 [Dable](http://deltreey.github.io/Dable/). 
 
 ### Download Dable
-Right click this link https://raw.githubusercontent.com/deltreey/Dable/master/dist/dable.js and select _Save link as..._  `Dable.js` in the root directory of your Chrome App.
+Right click this link https://raw.githubusercontent.com/deltreey/Dable/master/dist/dable.js and select _Save link as..._  `dable.js` in the root directory of your Chrome App.
 
 ### Change the window page 
 
@@ -265,7 +265,7 @@ Open the `index.html` window page and make the following changes:
     <button>Execute</button>
 -   <pre id="result"></pre>
 +   <div id="result"></div>
-+   <script src="Dable.js"></script>
++   <script src="dable.js"></script>
     <script src="hdb.js"></script>
     <script src="main.js"></script>
     </script>
