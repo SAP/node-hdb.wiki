@@ -247,7 +247,7 @@ In order to display the resulting rows as table we use a simple javascript table
 [Dable](http://deltreey.github.io/Dable/). 
 
 ### Download Dable
-Right click this link https://raw.githubusercontent.com/deltreey/Dable/master/Dable.js and select _Save link as..._  `Dable.js` in the root directory of your Chrome App.
+Right click this link https://raw.githubusercontent.com/deltreey/Dable/master/dist/dable.js and select _Save link as..._  `Dable.js` in the root directory of your Chrome App.
 
 ### Change the window page 
 
